@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Balance</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#4facfe,#00f2fe);
+        }
+
+        .container{
+            width:420px;
+            background:#fff;
+            padding:35px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+
+        h1{
+            color:#333;
+            margin-bottom:25px;
+        }
+
+        .balance-box{
+            background:#f8f9fa;
+            border-left:5px solid #28a745;
+            padding:20px;
+            border-radius:10px;
+            margin-bottom:25px;
+        }
+
+        .account-name{
+            font-size:22px;
+            font-weight:bold;
+            color:#333;
+            margin-bottom:15px;
+        }
+
+        .label{
+            font-size:18px;
+            color:#666;
+            margin-bottom:10px;
+        }
+
+        .amount{
+            font-size:36px;
+            font-weight:bold;
+            color:#28a745;
+        }
+
+        .dashboard-link{
+            margin-top:20px;
+        }
+
+        .dashboard-link a{
+            display:inline-block;
+            text-decoration:none;
+            background:#007bff;
+            color:#fff;
+            padding:12px 25px;
+            border-radius:8px;
+            font-size:16px;
+            transition:.3s;
+        }
+
+        .dashboard-link a:hover{
+            background:#0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Check Balance</h1>
+
+        <div class="balance-box">
+            <div class="account-name">
+               Holder Name : {{ balance.name }}
+            </div>
+
+            <div class="label">
+                Available Balance
+            </div>
+
+            <div class="amount">
+                ₹ {{ balance.balance }}
+            </div>
+        </div>
+
+        <div class="dashboard-link">
+            <a href="{% url 'dashboard' %}">
+                Go to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

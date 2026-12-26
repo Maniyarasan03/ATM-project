@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#4facfe,#00f2fe);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:500px;
+            background:#fff;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        .history-card{
+            background:#f8f9fa;
+            border-left:5px solid #007bff;
+            padding:15px;
+            border-radius:10px;
+            margin-bottom:15px;
+        }
+
+        .history-card p{
+            margin:8px 0;
+            font-size:16px;
+        }
+
+        .dashboard-link{
+            text-align:center;
+            margin-top:20px;
+        }
+
+        .dashboard-link a{
+            text-decoration:none;
+            background:#28a745;
+            color:#fff;
+            padding:10px 20px;
+            border-radius:8px;
+        }
+
+        .dashboard-link a:hover{
+            background:#218838;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Transaction History</h1>
+
+    {% for i in histry %}
+        <div class="history-card">
+            <p><strong>Transaction Type:</strong> {{ i.transaction_type }}</p>
+            <p><strong>Amount:</strong> ₹{{ i.amount }}</p>
+            <p><strong>Date:</strong> {{ i.transaction_date }}</p>
+        </div>
+    {% empty %}
+        <p style="text-align:center;">No Transaction History Found.</p>
+    {% endfor %}
+
+    <div class="dashboard-link">
+        <a href="{% url 'dashboard' %}">Go to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>
