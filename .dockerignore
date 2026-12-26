@@ -1,0 +1,8 @@
+myenv/
+venv/
+__pycahce__
+*.pyc
+.git/
+.gitignore
+.env
+.vscode/
